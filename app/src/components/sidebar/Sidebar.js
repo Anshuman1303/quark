@@ -4,11 +4,13 @@ import Sidemenu from "./Sidemenu";
 import SidebarHeader from "./SidebarHeader";
 import SearchBar from "./SearchInput";
 
-const Sidebar = ({ children, menuSelected }) => {
+const Sidebar = ({ children, menuSelected, setSearchFriends }) => {
   return (
     <aside className="sidebar">
       <Sidemenu menuSelected={menuSelected} />
-      <SidebarHeader menuSelected={menuSelected}>{menuSelected === "chat" && <SearchBar />}</SidebarHeader>
+      <SidebarHeader menuSelected={menuSelected}>
+        {menuSelected === "chat" && <SearchBar setSearchFriends={setSearchFriends} />}
+      </SidebarHeader>
       <main className="sidebar__main">{children}</main>
     </aside>
   );

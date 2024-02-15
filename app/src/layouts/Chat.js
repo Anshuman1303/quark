@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import Sidebar from "../components/sidebar/Sidebar";
-import { Outlet, useNavigate, useParams } from "react-router-dom";
+import { Navigate, Outlet, useNavigate, useParams } from "react-router-dom";
 import axios from "../api/axios";
 import { UserCircle } from "@phosphor-icons/react";
 import useInterval from "../hooks/useInterval";
+import NewChat from "../components/sidebar/NewChat";
 
 const Chat = () => {
   const [friends, setFriends] = useState([]);
+  const [searchFriends, setSearchFriends] = useState("");
   const navigate = useNavigate();
   const username = useParams()?.username;
   useEffect(() => {
@@ -30,13 +32,23 @@ const Chat = () => {
   }, 2000);
   return (
     <>
-      <Sidebar menuSelected={"chat"}>
-        {friends.map((friend, index) => (
-          <li key={index} className={`${username === friend && "active"}`} onClick={() => navigate(`/chat/${friend}`)}>
-            <UserCircle className="icon" weight="thin" />
-            <p>{friend}</p>
-          </li>
-        ))}
+      <Sidebar setSearchFriends={setSearchFriends} menuSelected={"chat"}>
+        {friends.map((friend, index) =>
+          friend?.toUpperCase().includes(searchFriends?.toUpperCase()) &&
+          username?.toUpperCase() === friend?.toUpperCase() &&
+          username !== friend ? (
+            <Navigate to={`/chat/${friend}`} />
+          ) : (
+            <li
+              key={index}
+              className={`friend${username?.toUpperCase() === friend?.toUpperCase() && " active"}`}
+              onClick={() => navigate(`/chat/${friend}`)}>
+              <UserCircle className="icon" weight="thin" />
+              <p>{friend}</p>
+            </li>
+          )
+        )}
+        <NewChat />
       </Sidebar>
       <Outlet context={[friends, setFriends]} />
     </>

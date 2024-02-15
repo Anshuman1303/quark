@@ -7,7 +7,9 @@ const Settings = () => {
   return (
     <>
       <Sidebar menuSelected={"settings"}>
-        <button onClick={logout}>Logout</button>
+        <button className="settings-button" onClick={logout}>
+          Logout
+        </button>
       </Sidebar>
     </>
   );

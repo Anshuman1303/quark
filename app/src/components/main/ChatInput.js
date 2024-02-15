@@ -54,6 +54,7 @@ const ChatInput = ({ msgs, setMsgs, friends, setFriends }) => {
         onFocus={() => setLabel(false)}
         onChange={(e) => setMsg(e.target.value)}
         value={msg}
+        autoFocus
       />
       {label && !msg && (
         <label htmlFor="msg" className="chat-input-label">

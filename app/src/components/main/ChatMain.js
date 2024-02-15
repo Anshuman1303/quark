@@ -13,6 +13,7 @@ const ChatMain = () => {
   const username = useParams()?.username;
 
   useEffect(() => {
+    setMsgs([]);
     const getMsgs = async () => {
       try {
         const response = await axios.post("/api/getmsgs", {
