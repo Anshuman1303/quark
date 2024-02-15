@@ -1,4 +1,4 @@
-const whitelist = ["https://url.com", "http://localhost:3500", "http://localhost:3000", undefined, "http://192.168.0.106:3500"];
+const whitelist = ["https://quark-neon.vercel.app/"];
 
 const corsOptions = {
   origin: (origin, callback) => {
