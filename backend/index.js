@@ -46,6 +46,7 @@ app.use(authRoute);
 app.use("/api", apiRoute);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(appRoute);
+app.use(require("./middleware/errorHandler"));
 
 app.listen(PORT, () => {
   console.log(`http://localhost:${PORT}`);

@@ -1,14 +1,14 @@
 const express = require("express");
-const app = express();
 const router = express.Router();
+const asyncHandler = require("../middleware/asyncHandler");
 const handleLogin = require("../controllers/loginController");
 const handleRegister = require("../controllers/registerController");
-const path = require("path");
 const handleLogout = require("../controllers/logoutController");
 const handleIsAuth = require("../controllers/isAuthController");
 
-router.post("/login", handleLogin);
-router.post("/register", handleRegister);
-router.post("/logout", handleLogout);
-router.get("/isauth", handleIsAuth);
+router.post("/login", asyncHandler(handleLogin));
+router.post("/register", asyncHandler(handleRegister));
+router.post("/logout", asyncHandler(handleLogout));
+router.get("/isauth", asyncHandler(handleIsAuth));
+
 module.exports = router;
