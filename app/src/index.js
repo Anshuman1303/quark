@@ -12,6 +12,7 @@ import Login from "./layouts/Login";
 import Register from "./layouts/Register";
 import { disableReactDevTools } from "@fvilers/disable-react-devtools";
 import ChatMain from "./components/main/ChatMain";
+import { KeyProvider } from "./context/KeyContext";
 
 if (process.env.NODE_ENV === "production") {
   disableReactDevTools();
@@ -60,6 +61,8 @@ const router = createBrowserRouter([
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <KeyProvider>
+      <RouterProvider router={router} />
+    </KeyProvider>
   </React.StrictMode>
 );
