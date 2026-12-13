@@ -6,6 +6,11 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import validator from "validator";
 import axios from "../api/axios";
+import { createAccount } from "../crypto/account";
+
+// The password never leaves the browser, so these rules are only checked here. Longer
+// passphrases are welcome: the password is what protects the stored secret key.
+const MAX_PASSWORD_LENGTH = 64;
 
 const Register = () => {
   const [username, setUsername] = useState({ value: "", valid: true, err: "" });
@@ -38,7 +43,7 @@ const Register = () => {
       !(
         validator.isStrongPassword(password.value, { minSymbols: 0 }) &&
         !validator.contains(password.value, " ") &&
-        validator.isLength(password.value, { min: 8, max: 20 })
+        validator.isLength(password.value, { min: 8, max: MAX_PASSWORD_LENGTH })
       )
     ) {
       if (password.value.length === 0) {
@@ -57,8 +62,8 @@ const Register = () => {
         !validator.isStrongPassword(password.value, { minLength: 0, minLowercase: 0, minUppercase: 0, minNumbers: 1, minSymbols: 0 })
       ) {
         setPassword({ ...password, valid: false, err: "Password must contain at least 1 digit" });
-      } else if (!validator.isLength(password.value, { max: 20 })) {
-        setPassword({ ...password, valid: false, err: "Password cannot contain more than 20 characters" });
+      } else if (!validator.isLength(password.value, { max: MAX_PASSWORD_LENGTH })) {
+        setPassword({ ...password, valid: false, err: `Password cannot contain more than ${MAX_PASSWORD_LENGTH} characters` });
       } else if (validator.contains(password.value, " ")) {
         setPassword({ ...password, valid: false, err: "Password cannot contain spaces" });
       } else {
@@ -88,17 +93,14 @@ const Register = () => {
     if (!username.valid || !password.valid || !confirmPassword.valid) return;
     setLoading(true);
     try {
-      const response = await axios.post(
-        "/register",
-        JSON.stringify({
-          username: username.value,
-          password: password.value,
-          confirmPassword: confirmPassword.value,
-        })
-      );
+      // Keys are created and locked here; only the result is sent, never the password.
+      const account = await createAccount(username.value, password.value);
+      const response = await axios.post("/register", account);
       if (response?.status === 201) setFormMsg({ status: "pass", msg: "User registered" });
     } catch (err) {
-      if (!err?.response) {
+      if (!err?.isAxiosError) {
+        setFormMsg({ status: "err", msg: "Could not create your keys" });
+      } else if (!err?.response) {
         setFormMsg({ status: "err", msg: "No server response" });
       } else if (err.response?.status === 409) {
         setUsernames([...usernames, username.value]);
