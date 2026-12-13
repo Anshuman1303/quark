@@ -5,7 +5,7 @@
 import { webcrypto } from "crypto";
 import { toHex, fromHex } from "./hex";
 import { deriveKeys, newSalt } from "./keys";
-import { createAccount, loginKeyFor, unlockAccount } from "./account";
+import { createAccount, deriveLoginKeys, unlockAccount } from "./account";
 import {
   startConversation,
   acceptConversation,
@@ -48,7 +48,7 @@ describe("key derivation", () => {
     expect(a.loginKey).toMatch(/^[0-9a-f]{64}$/);
     expect(a.loginKey).toBe(b.loginKey);
     expect(a.loginKey).not.toBe(c.loginKey);
-    expect(await loginKeyFor("Correct horse 1", toHex(salt))).toBe(a.loginKey);
+    expect((await deriveLoginKeys("Correct horse 1", toHex(salt))).loginKey).toBe(a.loginKey);
   });
 
   test("the unlock key cannot be exported", async () => {

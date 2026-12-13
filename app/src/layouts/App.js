@@ -3,40 +3,58 @@ import "./App.css";
 import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import axios from "../api/axios";
 import PopUp from "../components/notification/PopUp";
+import Unlock from "./Unlock";
+import { useKeys } from "../context/KeyContext";
+
 const App = () => {
   const navigate = useNavigate();
-  const logout = () => {
-    axios.post("/logout");
+  const location = useLocation();
+  const { keys, clearKeys } = useKeys();
+  // undefined while loading, null when logged out, otherwise the /api/me data
+  const [me, setMe] = useState(undefined);
+
+  const logout = async () => {
+    clearKeys();
+    try {
+      await axios.post("/logout");
+    } catch (err) {
+      console.log(err);
+    }
     navigate("/login");
   };
-  const [isLoading, setIsLoading] = useState(true);
-  const location = useLocation();
-  const [response, setResponse] = useState(null);
+
   useEffect(() => {
-    async function fetchData() {
+    async function fetchMe() {
       try {
-        const res = await axios.get("/isauth");
-        setResponse(res.status);
+        const res = await axios.get("/api/me");
+        setMe(res.data);
       } catch (err) {
-        setResponse(err?.response?.status);
+        setMe(null);
       }
-      setIsLoading(false);
     }
-    fetchData();
+    fetchMe();
   }, []);
+
+  if (me === undefined) {
+    return (
+      <div className="app">
+        <p>loading...</p>
+      </div>
+    );
+  }
+  if (me === null) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  // Logged in, but the keys are not in memory (page reload, new tab): ask for the password.
+  if (!keys || keys.username !== me.username) {
+    return <Unlock me={me} logout={logout} />;
+  }
   return (
     <div className="app">
-      {isLoading ? (
-        <p>loading...</p>
-      ) : response === 200 ? (
-        <>
-          <PopUp />
-          <Outlet context={logout} />
-        </>
-      ) : (
-        <Navigate to="/login" state={{ from: location }} replace />
-      )}
+      <PopUp />
+      <Outlet context={logout} />
     </div>
   );
 };
+
 export default App;

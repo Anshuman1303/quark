@@ -20,16 +20,21 @@ export async function createAccount(username, password) {
   };
 }
 
-// The login key for a user, given the salt the server returned.
-export async function loginKeyFor(password, saltHex) {
-  const { loginKey } = await deriveKeys(password, fromHex(saltHex));
-  return loginKey;
+// Both keys for logging in, given the salt from /prelogin: the login key is sent to
+// /login, the unlock key then opens the locked secret key /login returns.
+export function deriveLoginKeys(password, saltHex) {
+  return deriveKeys(password, fromHex(saltHex));
 }
 
-// Opens the locked secret key returned by /login or /api/me.
-// Throws on a wrong password (the GCM check fails).
-export async function unlockAccount(password, me) {
-  const { unlockKey } = await deriveKeys(password, fromHex(me.salt));
+// Opens the locked secret key from /login or /api/me (`me`). Throws if the unlock key
+// is wrong (the GCM check fails).
+export async function openAccount(unlockKey, me) {
   const secretKey = await open(unlockKey, me.skIv, me.lockedSk, labels.secretKey(me.username));
   return { username: me.username, secretKey, unlockKey };
+}
+
+// Unlocking after a page reload: the password is all that's needed.
+export async function unlockAccount(password, me) {
+  const { unlockKey } = await deriveLoginKeys(password, me.salt);
+  return openAccount(unlockKey, me);
 }

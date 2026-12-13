@@ -1,12 +1,6 @@
-const { logError } = require("../middleware/logger");
-
 const handleLogout = async (req, res) => {
-  try {
-    req?.session.destroy();
-    return res.sendStatus(200);
-  } catch (err) {
-    logError(err);
-    return res.sendStatus(500);
-  }
+  await new Promise((resolve, reject) => req.session.destroy((err) => (err ? reject(err) : resolve())));
+  return res.sendStatus(200);
 };
+
 module.exports = handleLogout;
