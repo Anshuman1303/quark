@@ -1,38 +1,24 @@
 import React, { useState } from "react";
 import { PaperPlaneRight } from "@phosphor-icons/react";
 import "./ChatInput.css";
-import axios from "../../api/axios";
-import { useParams } from "react-router-dom";
 import { trim } from "validator";
-const ChatInput = ({ msgs, setMsgs, friends, setFriends }) => {
+
+export const MAX_MESSAGE_LENGTH = 4000;
+
+// onSend(text) encrypts and sends the message; if it fails, the text is put back.
+const ChatInput = ({ onSend }) => {
   const [label, setLabel] = useState(true);
   const [msg, setMsg] = useState("");
-  const params = useParams();
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!trim(msg)) return;
+    const text = msg;
     setMsg("");
     try {
-      await axios.post("/api/msg", {
-        username: params.username,
-        msg: msg,
-      });
-      setMsgs([
-        {
-          msg: msg,
-          time: new Date().toISOString(),
-          sent: true,
-        },
-        ...msgs,
-      ]);
-      setFriends([
-        params.username,
-        ...friends.filter((friend) => {
-          return friend !== params.username;
-        }),
-      ]);
+      await onSend(text);
     } catch (err) {
       console.log(err);
+      setMsg((current) => current || text);
     }
   };
   return (
@@ -44,6 +30,7 @@ const ChatInput = ({ msgs, setMsgs, friends, setFriends }) => {
         name="msg"
         id="msg"
         autoComplete="off"
+        maxLength={MAX_MESSAGE_LENGTH}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();

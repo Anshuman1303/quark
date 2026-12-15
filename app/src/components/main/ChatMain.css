@@ -56,3 +56,12 @@
   border-bottom-left-radius: 0;
   align-self: flex-start;
 }
+.chat-main .msg.undecryptable {
+  font-style: italic;
+  color: var(--fg2);
+}
+.chat-main .chat-status {
+  align-self: center;
+  justify-self: center;
+  color: var(--fg2);
+}

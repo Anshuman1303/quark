@@ -1,24 +1,10 @@
 const { pool } = require("../config/mySQL");
 const { isHex, LENGTH } = require("./helper/validate");
-const { findUser, pairKey } = require("./helper/users");
+const { findPeer, pairKey } = require("./helper/users");
 
 // The key exchange happens in the browser (see app/src/crypto/conversation.js). The server
 // only stores each side's locked copy of the shared secret and, until the receiver first
 // opens the chat, the Kyber encapsulation addressed to them.
-
-// Resolves the peer from a username, or sends the error response and returns null.
-const findPeer = async (req, res, username) => {
-  const peer = await findUser(username);
-  if (!peer) {
-    res.status(404).json({ msg: "user not found" });
-    return null;
-  }
-  if (peer.id === req.session.user.id) {
-    res.status(400).json({ msg: "cannot message yourself" });
-    return null;
-  }
-  return peer;
-};
 
 // GET /api/conv/:username, from the logged-in user's point of view:
 // - none:    no conversation yet; includes the peer's public key to start one
