@@ -5,3 +5,14 @@
   display: grid;
   grid-template-columns: minmax(300px, 2fr) 5fr;
 }
+
+/* Small screens: one column. The sidebar fills it on its own pages and slides over an open chat. */
+@media (max-width: 768px) {
+  #root,
+  .app {
+    height: 100dvh;
+  }
+  .app {
+    grid-template-columns: 100%;
+  }
+}

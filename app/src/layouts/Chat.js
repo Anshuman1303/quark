@@ -9,6 +9,8 @@ import NewChat from "../components/sidebar/NewChat";
 const Chat = () => {
   const [friends, setFriends] = useState([]);
   const [searchFriends, setSearchFriends] = useState("");
+  // On small screens the sidebar slides over an open chat; it closes whenever a chat is opened.
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
   const username = useParams()?.username;
   useEffect(() => {
@@ -22,6 +24,7 @@ const Chat = () => {
     }
     getFriends();
   }, []);
+  useEffect(() => setSidebarOpen(false), [username]);
   useInterval(async () => {
     try {
       const response = await axios.get("/api/getfrnds");
@@ -32,7 +35,12 @@ const Chat = () => {
   }, 2000);
   return (
     <>
-      <Sidebar setSearchFriends={setSearchFriends} menuSelected={"chat"}>
+      <Sidebar
+        setSearchFriends={setSearchFriends}
+        menuSelected={"chat"}
+        drawer={Boolean(username)}
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}>
         {friends.map((friend, index) =>
           friend?.toUpperCase().includes(searchFriends?.toUpperCase()) &&
           username?.toUpperCase() === friend?.toUpperCase() &&
@@ -42,7 +50,10 @@ const Chat = () => {
             <li
               key={index}
               className={`friend${username?.toUpperCase() === friend?.toUpperCase() && " active"}`}
-              onClick={() => navigate(`/chat/${friend}`)}>
+              onClick={() => {
+                setSidebarOpen(false);
+                navigate(`/chat/${friend}`);
+              }}>
               <UserCircle className="icon" weight="thin" />
               <p>{friend}</p>
             </li>
@@ -50,7 +61,7 @@ const Chat = () => {
         )}
         <NewChat />
       </Sidebar>
-      <Outlet context={[friends, setFriends]} />
+      <Outlet context={[friends, setFriends, () => setSidebarOpen(true)]} />
     </>
   );
 };
