@@ -7,6 +7,7 @@ import { encryptMessage, decryptMessage } from "../../crypto/conversation";
 import { useKeys } from "../../context/KeyContext";
 import { useOutletContext, useParams } from "react-router-dom";
 import { format } from "date-fns";
+import { List } from "@phosphor-icons/react";
 import useInterval from "../../hooks/useInterval";
 
 // Newest first, because the list is laid out with column-reverse. Merging by id means a
@@ -20,7 +21,7 @@ const merge = (current, incoming) => {
 const localDay = (time) => format(new Date(time), "yyyy-MM-dd");
 
 const ChatMain = () => {
-  const [friends, setFriends] = useOutletContext();
+  const [friends, setFriends, openSidebar] = useOutletContext();
   const { keys } = useKeys();
   const username = useParams()?.username;
   const [msgs, setMsgs] = useState([]);
@@ -104,9 +105,20 @@ const ChatMain = () => {
     setFriends([conv.peer, ...friends.filter((friend) => friend.toLowerCase() !== conv.peer.toLowerCase())]);
   };
 
+  // Shown on small screens only (see ChatMain.css): opens the chat list and names the open chat.
+  const header = (
+    <header className="chat-main__header">
+      <button type="button" className="chat-main__menu" onClick={openSidebar} aria-label="Show chats">
+        <List />
+      </button>
+      <h3>{username}</h3>
+    </header>
+  );
+
   if (status === "notfound" || status === "error") {
     return (
       <main className="chat-main">
+        {header}
         <p className="chat-status">{status === "notfound" ? `No user called ${username}` : "Could not load this chat"}</p>
       </main>
     );
@@ -114,6 +126,7 @@ const ChatMain = () => {
 
   return (
     <main className="chat-main">
+      {header}
       <div className="chats">
         {msgs.map((msg, index) => (
           <React.Fragment key={msg.id}>

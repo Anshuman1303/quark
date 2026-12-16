@@ -49,6 +49,13 @@
 }
 .sidebar__main .icon {
   font-size: 2em;
+  flex-shrink: 0;
+}
+.sidebar__main > li > p {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .sidebar__main > li.active {
   background: var(--bg3);
@@ -68,4 +75,34 @@
 }
 .sidebar__main > .settings-button:hover {
   background: var(--bg3H);
+}
+.sidebar-backdrop {
+  display: none;
+}
+@media (max-width: 768px) {
+  .sidebar--drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    width: min(85vw, 360px);
+    z-index: 10;
+    visibility: hidden;
+    transform: translateX(-100%);
+    -webkit-transform: translateX(-100%);
+    transition: transform 200ms ease-in-out, visibility 200ms;
+    -webkit-transition: transform 200ms ease-in-out, visibility 200ms;
+  }
+  .sidebar--drawer.sidebar--open {
+    visibility: visible;
+    transform: none;
+    -webkit-transform: none;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #00000080;
+  }
 }
