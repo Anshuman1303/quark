@@ -1,5 +1,7 @@
 # Quark
 
+#### Live: [https://quark.anshumangarg.com](https://quark.anshumangarg.com/)
+
 #### Video Demo: [https://youtu.be/V_cHYTRkuYU](https://youtu.be/V_cHYTRkuYU)
 
 ## What is Quark?
@@ -75,6 +77,6 @@ I am still adding additional features!
 
 ## NOTES
 
-- I am just a student and not experienced in cryptography. I have used information provided on the internet to make sure the app is as secure as possible. It is very likely that there are some security flaws in the app. In that case, feel free to contact me via [email](mailto:anshuman.garg1303@gmail.com)
+- I am just a student. I have used information provided on the internet to make sure the app is as secure as possible. It is very likely that there are some security flaws in the app. In that case, feel free to contact me via [email](mailto:anshuman.garg1303@gmail.com)
 - If you host the app, set a long random session `secret` in backend/.env, serve it over HTTPS with `NODE_ENV=production`, and list your site in `ALLOWED_ORIGINS`
 - The config is configured with local testing in mind
