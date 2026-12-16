@@ -7,6 +7,8 @@
   max-width: 70%;
 }
 .new-chat-input {
+  /* Smaller than the chat list text so the placeholder fits; at least 16px so phones do not zoom in. */
+  font-size: 0.7em;
   background: var(--bg3);
   padding: 0.1em 0.5em;
   width: 100%;

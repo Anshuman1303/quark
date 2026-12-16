@@ -98,7 +98,7 @@
   font: 600 1.15em var(--heading);
   color: var(--fg);
   -webkit-text-fill-color: var(--fg);
-  -webkit-text-stroke: 1.6px transparent;
+  -webkit-text-stroke: 2px transparent;
   paint-order: stroke fill;
   /* Its own layer, so Windows draws the text in greyscale: ClearType colour fringes would make the outline look uneven. */
   transform: translateZ(0);
