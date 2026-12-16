@@ -47,4 +47,8 @@ CREATE TABLE msgs (
   KEY receiver_id (receiver_id),
   CONSTRAINT msgs_sender FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE CASCADE,
   CONSTRAINT msgs_receiver FOREIGN KEY (receiver_id) REFERENCES users (id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+  -- Clients fetch messages newer than the last msg_id they saw, so ids must keep
+  -- increasing. TiDB hands out ids in per-server batches unless told otherwise;
+  -- MySQL and MariaDB ignore this comment.
+  /*T![auto_id_cache] AUTO_ID_CACHE=1 */;

@@ -7,6 +7,10 @@ const options = {
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   namedPlaceholders: true,
+  // Hosted databases such as TiDB Cloud only accept encrypted connections.
+  ...(process.env.DB_SSL === "true" && {
+    ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true },
+  }),
 };
 const pool = mysql.createPool(options);
 module.exports = { pool, options };
