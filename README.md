@@ -4,11 +4,26 @@
 
 ## What is Quark?
 
-Quark is a messaging service that uses post-quantum end-to-end encryption. Specifically, CRYSTALS-KYBER NIST PQC Round 3 Submissions. I used [crystals-kyber-javascript](https://github.com/antontutoveanu/crystals-kyber-javascript).
+Quark is a messaging service that uses post-quantum end-to-end encryption. Specifically, CRYSTALS-KYBER (Kyber-768) from the NIST PQC Round 3 Submissions. I used [crystals-kyber-javascript](https://github.com/antontutoveanu/crystals-kyber-javascript).
 
-### Backend Working
+### How the Encryption Works
 
-When an account is created, a public key and a secret key are assigned to the user. The secret is encrypted using the user's password. The encrypted secret key and the public key are stored in MySQL. Whenever a user, let’s say Alice, messages another user, let’s say Bob, for the first time, a symmetric key and it’s encapsulation are created using Bob’s public key, which is stored in the table "friends". When Bob reads the message for the first time, the same symmetric key is generated using Bob's secret key, and the encapsulation. The symmetric key is then encrypted and stored, and the encapsulation is deleted. When registering, there are checks to make sure that the inputted password is strong. The password entered by the user is hashed and stored in the MySQL table "users" along with the keys. When the user logs in, the secret key is decrypted and stored in session data for easy access.
+All encryption happens in the browser. The server only stores and relays data it cannot read: it never receives the password, the secret key or the text of a message.
+
+- **Registering:** the browser turns the password and a random salt into two keys with PBKDF2 (600,000 rounds): a login key, which is sent to the server and stored as a bcrypt hash, and an unlock key, which never leaves the browser. It then creates a Kyber-768 key pair, locks the secret key with the unlock key (AES-256-GCM) and uploads the public key and the locked secret key.
+- **Logging in:** the browser fetches the salt, derives both keys, sends the login key and gets back its locked secret key, which it opens with the unlock key. The unlocked keys are kept in memory only, so after a page reload the app asks for the password again.
+- **First message:** when a user, let's say Alice, messages another user, let's say Bob, for the first time, her browser creates a shared secret and its encapsulation using Bob's public key. The encapsulation is stored in the table "friends" along with Alice's copy of the shared secret, locked with her unlock key.
+- **Opening the chat:** when Bob opens the chat, his browser recovers the same shared secret from the encapsulation using his secret key and stores his own locked copy. The encapsulation is then deleted.
+- **Messages** are encrypted with AES-256-GCM using a key derived from the shared secret, and the server stores only the ciphertext.
+
+Every encrypted value carries a label that ties it to its user or conversation, so data handed back in the wrong place fails to decrypt. Password strength is checked in the browser, since the password never reaches the server.
+
+### What Is Not Protected Yet
+
+- The server still sees who talks to whom and when.
+- A dishonest server could hand out a fake public key, or start a conversation pretending to be someone else. There are no key fingerprints or signatures yet.
+- Like any web app, the server delivers the code that does the encryption, so a compromised server could deliver altered code.
+- Forgetting the password means losing all messages, since nobody else can unlock them.
 
 ### Frontend Features
 
@@ -26,13 +41,24 @@ The UI/UX is thoughtfully designed. Some features, in no particular order:
 - react js
 - express js
 - crystals-kyber
+- Web Crypto API
 - MySQL
 
 ## Structure
 
-- [app](./app/) contains the frontend react app
+- [app](./app/) contains the frontend react app; all encryption code is in [app/src/crypto](./app/src/crypto/)
 - [backend](./backend/) contains a build of the frontend app and the backend node.js app
+- [backend/model/schema.sql](./backend/model/schema.sql) is the database schema
 - custom [scripts](./backend/package.json) to test the project
+
+## Running Locally
+
+1. Create an empty MySQL or MariaDB database and load [backend/model/schema.sql](./backend/model/schema.sql) into it. Databases from before end-to-end encryption cannot be migrated; start from an empty one.
+2. Copy [backend/.env.example](./backend/.env.example) to `backend/.env` and fill it in.
+3. Run `npm install` in both `app` and `backend`.
+4. In `backend`, run `npm run get` to build the frontend into `backend/public`, then `node index.js` to serve everything on http://localhost:3500.
+
+For frontend development, `npm start` in `app` runs on port 3000 and forwards API requests to the backend.
 
 ## TODO LIST
 
@@ -50,5 +76,5 @@ I am still adding additional features!
 ## NOTES
 
 - I am just a student and not experienced in cryptography. I have used information provided on the internet to make sure the app is as secure as possible. It is very likely that there are some security flaws in the app. In that case, feel free to contact me via [email](mailto:anshuman.garg1303@gmail.com)
-- I know that the secret used for sessions isn't supposed to be visible to the public, but I don't plan on hosting this application. If you do host it, make sure to change it inside in backend/.env
+- If you host the app, set a long random session `secret` in backend/.env, serve it over HTTPS with `NODE_ENV=production`, and list your site in `ALLOWED_ORIGINS`
 - The config is configured with local testing in mind
