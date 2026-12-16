@@ -81,6 +81,28 @@
   color: var(--fglight);
   padding: 0.5em 0.3em;
 }
+.sidebar__empty {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 1em;
+}
+.sidebar__demo {
+  background: var(--bg3);
+  color: var(--fg2);
+  border-left: var(--border-2px-pc);
+  padding: 0.7em 0.9em;
+  border-radius: 0.3em;
+  -webkit-border-radius: 0.3em;
+  -moz-border-radius: 0.3em;
+  -ms-border-radius: 0.3em;
+  -o-border-radius: 0.3em;
+}
+.sidebar__demo > strong {
+  display: block;
+  margin-bottom: 0.2em;
+  font: 600 1.15em var(--heading);
+  color: var(--pc);
+}
 .sidebar-backdrop {
   display: none;
 }
