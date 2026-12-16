@@ -62,7 +62,14 @@ const Chat = () => {
             </li>
           )
         )}
-        {loaded && !friends.length && <p className="sidebar__empty">No chats yet. Press + to message someone by their username.</p>}
+        {loaded && !friends.length && (
+          <div className="sidebar__empty">
+            <p>No chats yet. Press + to message someone by their username.</p>
+            <p className="sidebar__demo">
+              <strong>Just trying Quark?</strong> Open a private window, register a second account and message it.
+            </p>
+          </div>
+        )}
         <NewChat label={loaded && !friends.length} />
       </Sidebar>
       {username ? (

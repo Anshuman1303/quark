@@ -1,0 +1,14 @@
+.profile {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0.2em;
+  padding: 0.5em 0.3em;
+}
+.profile__label {
+  font-size: 0.65em;
+  color: var(--fglight);
+}
+.profile__username {
+  font-family: var(--heading);
+  overflow-wrap: anywhere;
+}
