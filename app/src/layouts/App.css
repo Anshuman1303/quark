@@ -6,6 +6,22 @@
   grid-template-columns: minmax(300px, 2fr) 5fr;
 }
 
+/* Shown beside the chat list when no chat is open (large screens only). */
+.chat-placeholder {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 2em;
+  text-align: center;
+  color: var(--fglight);
+}
+.chat-placeholder p:first-child {
+  font: 400 1.3em var(--heading);
+  color: var(--fg2);
+}
+
 /* Small screens: one column. The sidebar fills it on its own pages and slides over an open chat. */
 @media (max-width: 768px) {
   /* Mobile browsers make 100vh the height with the address bar hidden, which would leave
@@ -22,5 +38,8 @@
   }
   .app {
     grid-template-columns: 100%;
+  }
+  .chat-placeholder {
+    display: none;
   }
 }

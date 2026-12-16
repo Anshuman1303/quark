@@ -8,6 +8,7 @@ import NewChat from "../components/sidebar/NewChat";
 
 const Chat = () => {
   const [friends, setFriends] = useState([]);
+  const [loaded, setLoaded] = useState(false); // friends fetched at least once
   const [searchFriends, setSearchFriends] = useState("");
   // On small screens the sidebar slides over an open chat; it closes whenever a chat is opened.
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -18,6 +19,7 @@ const Chat = () => {
       try {
         const response = await axios.get("/api/getfrnds");
         setFriends(response?.data?.friends);
+        setLoaded(true);
       } catch (err) {
         console.log(err);
       }
@@ -29,6 +31,7 @@ const Chat = () => {
     try {
       const response = await axios.get("/api/getfrnds");
       setFriends(response?.data?.friends);
+      setLoaded(true);
     } catch (err) {
       console.log(err);
     }
@@ -59,9 +62,17 @@ const Chat = () => {
             </li>
           )
         )}
-        <NewChat />
+        {loaded && !friends.length && <p className="sidebar__empty">No chats yet. Press + to message someone by their username.</p>}
+        <NewChat label={loaded && !friends.length} />
       </Sidebar>
-      <Outlet context={[friends, setFriends, () => setSidebarOpen(true)]} />
+      {username ? (
+        <Outlet context={[friends, setFriends, () => setSidebarOpen(true)]} />
+      ) : (
+        <div className="chat-placeholder">
+          <p>Select a chat, or press + to message someone by their username.</p>
+          <p>Messages are end-to-end encrypted: only you and the other person can read them.</p>
+        </div>
+      )}
     </>
   );
 };
