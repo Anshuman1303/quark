@@ -4,7 +4,9 @@
   "description": "backend for quark",
   "main": "index.js",
   "scripts": {
-    "test": "nodemon && snyk test",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "audit": "snyk test",
     "get": "npm run build --prefix ../app && npm run get:copy",
     "get:copy": "rm -r ./public && cp -r ../app/build ./public"
   },
