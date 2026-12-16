@@ -87,21 +87,42 @@
   gap: 1em;
 }
 .sidebar__demo {
-  background: var(--bg3);
-  color: var(--fg2);
-  border-left: var(--border-2px-pc);
-  padding: 0.7em 0.9em;
-  border-radius: 0.3em;
-  -webkit-border-radius: 0.3em;
-  -moz-border-radius: 0.3em;
-  -ms-border-radius: 0.3em;
-  -o-border-radius: 0.3em;
+  color: var(--fg3);
 }
+/* Once, shortly after the page loads, a wide blue outline sweeps slowly across the heading:
+   the gradient shows only through a transparent text stroke drawn behind the white letters. */
 .sidebar__demo > strong {
   display: block;
+  width: fit-content;
   margin-bottom: 0.2em;
   font: 600 1.15em var(--heading);
-  color: var(--pc);
+  color: var(--fg);
+  -webkit-text-fill-color: var(--fg);
+  -webkit-text-stroke: 1.6px transparent;
+  paint-order: stroke fill;
+  /* Its own layer, so Windows draws the text in greyscale: ClearType colour fringes would make the outline look uneven. */
+  transform: translateZ(0);
+  background: linear-gradient(90deg, transparent 26%, var(--pc) 39%, var(--pc) 61%, transparent 74%);
+  background-size: 400% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: demo-sweep 3.5s ease-in-out 1.5s 1 both;
+  -webkit-animation: demo-sweep 3.5s ease-in-out 1.5s 1 both;
+}
+@keyframes demo-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar__demo > strong {
+    animation: none;
+    -webkit-animation: none;
+  }
 }
 .sidebar-backdrop {
   display: none;
