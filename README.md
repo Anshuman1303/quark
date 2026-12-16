@@ -4,6 +4,15 @@
 
 #### Video Demo: [https://youtu.be/V_cHYTRkuYU](https://youtu.be/V_cHYTRkuYU)
 
+## Try It
+
+A chat needs someone on the other end, so use two accounts:
+
+1. Open [quark.anshumangarg.com](https://quark.anshumangarg.com/), register an account, say `alice1`, and log in. Passwords need at least 8 characters, including a capital letter and a digit.
+2. Open the site again in a private/incognito window (or another browser) and register and log in as a second account, say `bob1`.
+3. As `alice1`, press **+** (or **New chat**) at the bottom of the chat list, type `bob1` and press Enter, then send a message.
+4. The chat appears in `bob1`'s list within a couple of seconds, and the two can now message each other.
+
 ## What is Quark?
 
 Quark is a messaging service that uses post-quantum end-to-end encryption. Specifically, CRYSTALS-KYBER (Kyber-768) from the NIST PQC Round 3 Submissions. I used [crystals-kyber-javascript](https://github.com/antontutoveanu/crystals-kyber-javascript).
