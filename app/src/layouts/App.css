@@ -8,6 +8,14 @@
 
 /* Small screens: one column. The sidebar fills it on its own pages and slides over an open chat. */
 @media (max-width: 768px) {
+  /* Mobile browsers make 100vh the height with the address bar hidden, which would leave
+     a scrollable strip below the app while the bar is showing. */
+  html {
+    background: var(--bg);
+  }
+  body {
+    min-height: 100dvh;
+  }
   #root,
   .app {
     height: 100dvh;
