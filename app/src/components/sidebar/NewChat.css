@@ -59,3 +59,12 @@
   -ms-border-radius: 0 0.2em 0.2em 0;
   -o-border-radius: 0 0.2em 0.2em 0;
 }
+.new-chat-button--labelled {
+  aspect-ratio: auto;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.5em 0.8em;
+}
+.new-chat-button--labelled > span {
+  font: 400 0.7em var(--heading);
+}

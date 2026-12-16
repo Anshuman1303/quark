@@ -76,6 +76,11 @@
 .sidebar__main > .settings-button:hover {
   background: var(--bg3H);
 }
+.sidebar__main > .sidebar__empty {
+  font-size: 0.65em;
+  color: var(--fglight);
+  padding: 0.5em 0.3em;
+}
 .sidebar-backdrop {
   display: none;
 }
