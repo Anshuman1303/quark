@@ -8,9 +8,9 @@ import validator from "validator";
 import axios from "../api/axios";
 import { createAccount } from "../crypto/account";
 
-// The password never leaves the browser, so these rules are only checked here. Longer
-// passphrases are welcome: the password is what protects the stored secret key.
-const MAX_PASSWORD_LENGTH = 64;
+// The password never leaves the browser, so these rules are only checked here. There is
+// no maximum length and spaces are allowed: long passphrases are welcome, since the
+// password is what protects the stored secret key.
 
 const Register = () => {
   const [username, setUsername] = useState({ value: "", valid: true, err: "" });
@@ -39,13 +39,7 @@ const Register = () => {
   }, [username.value, usernames]);
 
   useEffect(() => {
-    if (
-      !(
-        validator.isStrongPassword(password.value, { minSymbols: 0 }) &&
-        !validator.contains(password.value, " ") &&
-        validator.isLength(password.value, { min: 8, max: MAX_PASSWORD_LENGTH })
-      )
-    ) {
+    if (!validator.isStrongPassword(password.value, { minSymbols: 0 })) {
       if (password.value.length === 0) {
         setPassword({ ...password, valid: false, err: "Required" });
       } else if (!validator.isLength(password.value, { min: 8 })) {
@@ -62,10 +56,6 @@ const Register = () => {
         !validator.isStrongPassword(password.value, { minLength: 0, minLowercase: 0, minUppercase: 0, minNumbers: 1, minSymbols: 0 })
       ) {
         setPassword({ ...password, valid: false, err: "Password must contain at least 1 digit" });
-      } else if (!validator.isLength(password.value, { max: MAX_PASSWORD_LENGTH })) {
-        setPassword({ ...password, valid: false, err: `Password cannot contain more than ${MAX_PASSWORD_LENGTH} characters` });
-      } else if (validator.contains(password.value, " ")) {
-        setPassword({ ...password, valid: false, err: "Password cannot contain spaces" });
       } else {
         setPassword({ ...password, valid: false, err: "Invalid password" });
       }
