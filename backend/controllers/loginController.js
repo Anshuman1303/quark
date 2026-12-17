@@ -3,9 +3,6 @@ const { pool } = require("../config/mySQL");
 const { isHex, isUsername, LENGTH } = require("./helper/validate");
 const { toMe } = require("./meController");
 
-// Compared against when the username does not exist, so both cases take as long.
-const DUMMY_HASH = bcrypt.hashSync("quark-no-such-user", 10);
-
 // The browser sends the login key derived from the password. If it matches, the
 // browser gets back its locked secret key, which only the password can open.
 const handleLogin = async (req, res) => {
@@ -19,8 +16,7 @@ const handleLogin = async (req, res) => {
     [username]
   );
   const user = rows[0];
-  const match = await bcrypt.compare(loginKey, user ? user.login_hash : DUMMY_HASH);
-  if (!user || !match) {
+  if (!user || !(await bcrypt.compare(loginKey, user.login_hash))) {
     return res.status(401).json({ msg: "incorrect username/password" });
   }
 
