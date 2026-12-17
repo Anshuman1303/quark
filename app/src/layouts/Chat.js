@@ -44,8 +44,7 @@ const Chat = () => {
         drawer={Boolean(username)}
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}>
-        {friends.map((friend, index) =>
-          friend?.toUpperCase().includes(searchFriends?.toUpperCase()) &&
+        {friends.filter((friend) => friend?.toUpperCase().includes(searchFriends?.toUpperCase())).map((friend, index) =>
           username?.toUpperCase() === friend?.toUpperCase() &&
           username !== friend ? (
             <Navigate to={`/chat/${friend}`} />
