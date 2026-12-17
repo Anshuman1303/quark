@@ -5,7 +5,9 @@ import Input from "../components/form/Input";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "../api/axios";
-import { deriveLoginKeys, openAccount } from "../crypto/account";
+import { deriveKeys } from "../crypto/keys";
+import { openAccount } from "../crypto/account";
+import { saveUnlockKey } from "../crypto/savedKey";
 import { useKeys } from "../context/KeyContext";
 
 const Login = () => {
@@ -42,12 +44,14 @@ const Login = () => {
     if (!username.valid || !password.valid) return;
     setLoading(true);
     try {
-      // 1. Get the salt, 2. derive the keys here, 3. prove who we are with the login key,
-      // 4. open the locked secret key the server returns. The password is never sent.
-      const { data: prelogin } = await axios.post("/prelogin", { username: username.value });
-      const { loginKey, unlockKey } = await deriveLoginKeys(password.value, prelogin.salt);
+      // 1. Derive the keys here, 2. prove who we are with the login key, 3. open the locked
+      // secret key the server returns, 4. save the unlock key for page reloads.
+      // The password is never sent.
+      const { loginKey, unlockKey } = await deriveKeys(password.value, username.value);
       const { data: me } = await axios.post("/login", { username: username.value, loginKey });
-      setKeys(await openAccount(unlockKey, me));
+      const keys = await openAccount(unlockKey, me);
+      await saveUnlockKey(unlockKey, me.sessionKey);
+      setKeys(keys);
       navigate(from, { replace: true, state: { status: "pass", msg: "Logged In" } });
     } catch (err) {
       if (!err?.isAxiosError) {

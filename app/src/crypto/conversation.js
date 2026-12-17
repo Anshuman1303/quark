@@ -6,7 +6,7 @@ import { toHex, fromHex } from "./hex";
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
-// `keys` is what unlockAccount returned: { username, secretKey, unlockKey }.
+// `keys` is what openAccount returned: { username, secretKey, unlockKey }.
 
 // First message to `peer`: create a shared secret only the peer can recover, and keep
 // our own copy locked with our unlock key.
