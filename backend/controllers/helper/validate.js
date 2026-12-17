@@ -17,7 +17,6 @@ const isUsername = (value) =>
 
 // Hex lengths of the values the browser sends.
 const LENGTH = {
-  salt: 32,
   loginKey: 64,
   publicKey: 2368,
   lockedSk: 4832,

@@ -9,8 +9,10 @@ if (!process.env.secret) {
   throw new Error("Set `secret` in backend/.env (see .env.example)");
 }
 
-// Sessions hold only { id, username }: no password and no keys, so storing them in
-// MySQL is safe. The store creates its `sessions` table and removes expired rows itself.
+// Sessions hold { id, username } and the session key: no password and no message keys.
+// The session key only opens the copy of the unlock key that the browser keeps, which
+// never reaches the server, so storing sessions in MySQL is safe. The store creates its
+// `sessions` table and removes expired rows itself.
 const sessionMiddleware = session({
   name: SESSION_COOKIE,
   secret: process.env.secret,

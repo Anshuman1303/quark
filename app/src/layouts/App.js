@@ -3,13 +3,14 @@ import "./App.css";
 import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import axios from "../api/axios";
 import PopUp from "../components/notification/PopUp";
-import Unlock from "./Unlock";
 import { useKeys } from "../context/KeyContext";
+import { openAccount } from "../crypto/account";
+import { loadUnlockKey } from "../crypto/savedKey";
 
 const App = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { keys, clearKeys } = useKeys();
+  const { keys, setKeys, clearKeys } = useKeys();
   // undefined while loading, null when logged out, otherwise the /api/me data
   const [me, setMe] = useState(undefined);
 
@@ -25,29 +26,32 @@ const App = () => {
 
   useEffect(() => {
     async function fetchMe() {
+      const data = await axios.get("/api/me").then((res) => res.data, () => null);
+      setMe(data);
+      // Right after login the keys are already in memory; after a reload, reopen them
+      // from the saved unlock key. If that fails, log in again.
+      if (!data || keys?.username === data.username) return;
       try {
-        const res = await axios.get("/api/me");
-        setMe(res.data);
-      } catch (err) {
-        setMe(null);
+        const unlockKey = await loadUnlockKey(data.sessionKey);
+        setKeys(await openAccount(unlockKey, data));
+      } catch {
+        logout();
       }
     }
     fetchMe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (me === undefined) {
+  if (me === null) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  // Nothing below renders until the keys for this user are in memory.
+  if (!me || keys?.username !== me.username) {
     return (
       <div className="app">
         <p>loading...</p>
       </div>
     );
-  }
-  if (me === null) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-  // Logged in, but the keys are not in memory (page reload, new tab): ask for the password.
-  if (!keys || keys.username !== me.username) {
-    return <Unlock me={me} logout={logout} />;
   }
   return (
     <div className="app">

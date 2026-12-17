@@ -9,7 +9,6 @@
 CREATE TABLE users (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   username    VARCHAR(50) NOT NULL,
-  salt        CHAR(32)      CHARACTER SET ascii NOT NULL,                   -- 16 bytes, for deriving the user's keys
   login_hash  CHAR(60)      CHARACTER SET ascii COLLATE ascii_bin NOT NULL, -- bcrypt of the login key
   public_key  VARCHAR(2368) CHARACTER SET ascii NOT NULL,                   -- Kyber-768 public key, 1184 bytes
   locked_sk   VARCHAR(4832) CHARACTER SET ascii NOT NULL,                   -- Kyber-768 secret key (2400 bytes) + 16-byte GCM tag

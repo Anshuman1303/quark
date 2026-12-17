@@ -9,11 +9,10 @@ const rateLimiter = rateLimit({
   message: { msg: "Too many requests, please try again in a minute." },
 });
 
-// Logging in and registering: slows down password guessing. A login takes two requests
-// (/prelogin and /login), so this allows about 15 attempts per 15 minutes per IP.
+// Logging in and registering: slows down password guessing to 15 attempts per 15 minutes per IP.
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 30,
+  limit: 15,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { msg: "Too many attempts, please try again later." },
