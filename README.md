@@ -75,7 +75,7 @@ For frontend development, `npm start` in `app` runs on port 3000 and forwards AP
 
 I am still adding additional features!
 
-- [ ] Responsive UI
+- [x] Responsive UI
 - [x] Search through chats
 - [ ] Ability to star messages
 - [ ] Customizations
