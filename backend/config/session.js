@@ -12,11 +12,13 @@ if (!process.env.secret) {
 // Sessions hold { id, username } and the session key: no password and no message keys.
 // The session key only opens the copy of the unlock key that the browser keeps, which
 // never reaches the server, so storing sessions in MySQL is safe. The store creates its
-// `sessions` table and removes expired rows itself.
+// `sessions` table when the server starts.
 const sessionMiddleware = session({
   name: SESSION_COOKIE,
   secret: process.env.secret,
-  store: new MySQLStore({ expiration: SEVEN_DAYS }, pool),
+  // No timed cleanup of expired rows: a failed cleanup query stops the whole server, and
+  // the store already refuses expired sessions when it reads them.
+  store: new MySQLStore({ expiration: SEVEN_DAYS, clearExpired: false }, pool),
   resave: false,
   saveUninitialized: false,
   cookie: {

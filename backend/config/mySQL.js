@@ -6,6 +6,9 @@ const options = {
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  // Close connections after a minute idle (by default they are kept forever), before the
+  // network silently drops them and the next query on one times out.
+  maxIdle: 0,
   namedPlaceholders: true,
 };
 const pool = mysql.createPool(options);
