@@ -75,7 +75,7 @@ For frontend development, `npm start` in `app` runs on port 3000 and forwards AP
 
 I am still adding additional features!
 
-- [ ] Responsive UI
+- [x] Responsive UI
 - [x] Search through chats
 - [ ] Ability to star messages
 - [ ] Customizations
@@ -86,6 +86,6 @@ I am still adding additional features!
 
 ## NOTES
 
-- I am just a student. I have used information provided on the internet to make sure the app is as secure as possible. It is very likely that there are some security flaws in the app. In that case, feel free to contact me via [email](mailto:anshuman.garg1303@gmail.com)
+- If you find a security issue, please report it by [email](mailto:anshuman.garg1303@gmail.com)
 - If you host the app, set a long random session `secret` in backend/.env, serve it over HTTPS with `NODE_ENV=production`, and list your site in `ALLOWED_ORIGINS`
 - The config is configured with local testing in mind
